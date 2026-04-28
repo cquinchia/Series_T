@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Descarga Historica de Series</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Series financieras historicas</p>
+            <h1 id="app-title">Descargar precios y retornos</h1>
+          </div>
+          <span class="status-pill" id="sourceStatus">Stooq directo</span>
+        </div>
+
+        <div class="layout">
+          <form class="panel controls" id="downloadForm">
+            <label class="field span-2">
+              <span>Empresa o ticker</span>
+              <div class="search-row">
+                <input id="queryInput" type="search" placeholder="Ej. Apple, Ecopetrol, AAPL.US, MSFT.US" autocomplete="off" required>
+                <button class="icon-button" id="searchButton" type="button">Buscar</button>
+              </div>
+            </label>
+
+            <div class="results span-2" id="results" aria-live="polite"></div>
+
+            <label class="field">
+              <span>Cotizacion seleccionada</span>
+              <input id="symbolInput" type="text" placeholder="AAPL.US" required>
+            </label>
+
+            <label class="field">
+              <span>Parametro</span>
+              <select id="priceField">
+                <option value="close" selected>Precio de cierre</option>
+                <option value="adjclose">Precio ajustado</option>
+                <option value="open">Apertura</option>
+                <option value="high">Maximo</option>
+                <option value="low">Minimo</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Rango sugerido</span>
+              <select id="rangeSelect">
+                <option value="5y">5y - 5 anos</option>
+                <option value="3y">3y - 3 anos</option>
+                <option value="1y" selected>1y - 1 ano</option>
+                <option value="12m">12m - 12 meses</option>
+                <option value="AIF">AIF - ano corrido actual</option>
+                <option value="6m">6m - 6 meses</option>
+                <option value="3m">3m - 3 meses</option>
+                <option value="1m">1m - 1 mes</option>
+                <option value="1sem">1sem - 1 semana</option>
+                <option value="5d">5d - 5 dias</option>
+                <option value="1d">1d - 1 dia</option>
+                <option value="24h">24h - 24 horas</option>
+                <option value="8h">8h - 8 horas</option>
+                <option value="1h">1h - 1 hora</option>
+                <option value="30m">30m - 30 minutos</option>
+                <option value="15m">15m - 15 minutos</option>
+                <option value="custom">Fechas personalizadas</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Formato de fecha</span>
+              <select id="dateFormat">
+                <option value="yyyy-mm-dd">yyyy-mm-dd</option>
+                <option value="yyyy/mm/dd">yyyy/mm/dd</option>
+                <option value="dd-mm-yyyy">dd-mm-yyyy</option>
+                <option value="dd/mm/yyyy">dd/mm/yyyy</option>
+              </select>
+            </label>
+
+            <label class="field span-2">
+              <span>API key de Stooq</span>
+              <input id="apiKeyInput" type="password" placeholder="Pega aqui la apikey de Stooq">
+            </label>
+
+            <label class="field custom-date">
+              <span>Fecha inicial</span>
+              <input id="startDate" type="date">
+            </label>
+
+            <label class="field custom-date">
+              <span>Fecha final</span>
+              <input id="endDate" type="date">
+            </label>
+
+            <button class="primary span-2" type="submit">Descargar Excel</button>
+          </form>
+
+          <section class="panel preview" aria-labelledby="preview-title">
+            <div class="preview-head">
+              <div>
+                <p class="eyebrow">Vista previa</p>
+                <h2 id="preview-title">Datos descargados</h2>
+              </div>
+              <button class="secondary" id="previewButton" type="button">Ver muestra</button>
+            </div>
+            <div class="summary-grid">
+              <div><span>Simbolo</span><strong id="summarySymbol">-</strong></div>
+              <div><span>Filas</span><strong id="summaryRows">0</strong></div>
+              <div><span>Desde</span><strong id="summaryFrom">-</strong></div>
+              <div><span>Hasta</span><strong id="summaryTo">-</strong></div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>FECHA</th><th>PRECIO</th><th>YT</th></tr>
+                </thead>
+                <tbody id="previewBody">
+                  <tr><td colspan="3">Busca una empresa y descarga una serie para ver la muestra.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="notice">
+              <strong>Fuente:</strong> Stooq CSV con API key. Para obtenerla abre https://stooq.com/q/d/?s=aapl.us&amp;get_apikey y copia la clave. Para acciones de EE. UU. usa formato como AAPL.US, MSFT.US o TSLA.US.
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
